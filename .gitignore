@@ -1,0 +1,20 @@
+node_modules
+dist/
+.vite/
+*.log
+.DS_Store
+
+# Voice recordings
+/recordings/
+*.wav
+*.webm
+
+# Test results
+test-results/
+playwright-report/
+
+# Local tooling and generated candidates
+/.tts/
+/assets/*/candidates/
+__pycache__/
+.cert/

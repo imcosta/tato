@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 659 390" role="img" aria-label="Tato">
+<text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="107" y="340" transform="translate(0 0) rotate(-5 107 256)" fill="#4a4f7a" stroke="#4a4f7a" stroke-width="16" stroke-linejoin="round" opacity="0.25" dy="12">T</text><text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="107" y="340" transform="translate(0 0) rotate(-5 107 256)" fill="#fbf3e4" stroke="#525d74" stroke-width="16" stroke-linejoin="round" paint-order="stroke">T</text><text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="242" y="340" transform="translate(0 4) rotate(3 242 256)" fill="#4a4f7a" stroke="#4a4f7a" stroke-width="16" stroke-linejoin="round" opacity="0.25" dy="12">a</text><text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="242" y="340" transform="translate(0 4) rotate(3 242 256)" fill="#fbf3e4" stroke="#525d74" stroke-width="16" stroke-linejoin="round" paint-order="stroke">a</text><text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="357" y="340" transform="translate(0 -2) rotate(-3 357 256)" fill="#4a4f7a" stroke="#4a4f7a" stroke-width="16" stroke-linejoin="round" opacity="0.25" dy="12">t</text><text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="357" y="340" transform="translate(0 -2) rotate(-3 357 256)" fill="#fbf3e4" stroke="#525d74" stroke-width="16" stroke-linejoin="round" paint-order="stroke">t</text><text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="477" y="340" transform="translate(0 2) rotate(4 477 256)" fill="#4a4f7a" stroke="#4a4f7a" stroke-width="16" stroke-linejoin="round" opacity="0.25" dy="12">o</text><text font-family="'Lilita One'" font-size="240" text-anchor="middle" x="477" y="340" transform="translate(0 2) rotate(4 477 256)" fill="#fbf3e4" stroke="#525d74" stroke-width="16" stroke-linejoin="round" paint-order="stroke">o</text><g transform="translate(387 34) scale(0.62)">
+    <defs><clipPath id="p1"><path d="M200 78 C326 78 380 126 380 208 C380 290 312 328 200 328 C88 328 20 290 20 208 C20 126 74 78 200 78 Z"/></clipPath></defs>
+    <path d="M44 176 L66 44 Q72 16 98 30 L196 104 Z" fill="#525d74" stroke="#3f475a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M356 176 L334 44 Q328 16 302 30 L204 104 Z" fill="#525d74" stroke="#3f475a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M80 128 L90 66 Q93 54 104 62 L156 104 Z" fill="#e7b9ad"/>
+    <path d="M320 128 L310 66 Q307 54 296 62 L244 104 Z" fill="#e7b9ad"/>
+    <path d="M200 78 C326 78 380 126 380 208 C380 290 312 328 200 328 C88 328 20 290 20 208 C20 126 74 78 200 78 Z" fill="#525d74"/>
+    <g clip-path="url(#p1)">
+      <path d="M176 70 Q178 104 188 118 Q200 126 212 118 Q222 104 224 70 Z" fill="#475066"/>
+      <path d="M136 84 Q146 112 162 116 Q170 100 166 80 Z" fill="#475066"/>
+      <path d="M264 84 Q254 112 238 116 Q230 100 234 80 Z" fill="#475066"/>
+      <path d="M200 218 C262 212 318 236 318 278 C318 318 268 340 200 340 C132 340 82 318 82 278 C82 236 138 212 200 218 Z" fill="#f4e5cc"/>
+    </g>
+    <path d="M200 78 C326 78 380 126 380 208 C380 290 312 328 200 328 C88 328 20 290 20 208 C20 126 74 78 200 78 Z" fill="none" stroke="#3f475a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="112" cy="258" rx="22" ry="13" fill="#ef9f95" opacity="0.6"/>
+    <ellipse cx="288" cy="258" rx="22" ry="13" fill="#ef9f95" opacity="0.6"/>
+    <path d="M178 264 Q189 277 200 264 Q211 277 222 264" fill="none" stroke="#3f475a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M200 252 L200 264" fill="none" stroke="#3f475a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M184 236 Q200 230 216 236 Q214 250 200 254 Q186 250 184 236 Z" fill="#d97b74" stroke="#d97b74" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="140" cy="194" rx="23" ry="29" fill="#272c38"/>
+          <circle cx="132" cy="182" r="9.5" fill="#fff"/>
+          <circle cx="148" cy="206" r="4" fill="#fff" opacity="0.85"/><ellipse cx="260" cy="194" rx="23" ry="29" fill="#272c38"/>
+          <circle cx="252" cy="182" r="9.5" fill="#fff"/>
+          <circle cx="268" cy="206" r="4" fill="#fff" opacity="0.85"/>
+    <g stroke="#7d8aa2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M74 252 L28 242"/><path d="M76 268 L32 276"/>
+      <path d="M326 252 L372 242"/><path d="M324 268 L368 276"/>
+    </g></g><ellipse cx="433" cy="226" rx="34" ry="24" fill="#525d74" stroke="#3f475a" stroke-width="5"/><path d="M421 232 v12 M443 232 v12" stroke="#3f475a" stroke-width="4" stroke-linecap="round"/><ellipse cx="593" cy="226" rx="34" ry="24" fill="#525d74" stroke="#3f475a" stroke-width="5"/><path d="M581 232 v12 M603 232 v12" stroke="#3f475a" stroke-width="4" stroke-linecap="round"/></svg>

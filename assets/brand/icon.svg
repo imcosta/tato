@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ícono de Tato">
+<defs><clipPath id="ar"><rect width="512" height="512" rx="0"/></clipPath></defs>
+<g clip-path="url(#ar)"><rect width="512" height="512" fill="#bfe3f5"/>
+<g transform="translate(-10 318) scale(0.95)">
+      <defs><clipPath id="akc"><path d="M200 10 L360 10 C420 120 520 250 548 350 Q500 392 452 356 Q404 396 356 358 Q308 398 260 358 Q212 396 164 358 Q116 394 60 356 Q22 372 12 350 C40 250 140 120 200 10 Z"/></clipPath></defs>
+      <path d="M200 10 L360 10 C420 120 520 250 548 350 Q500 392 452 356 Q404 396 356 358 Q308 398 260 358 Q212 396 164 358 Q116 394 60 356 Q22 372 12 350 C40 250 140 120 200 10 Z" fill="#e0362f"/>
+      <g clip-path="url(#akc)">
+        <path d="M232 30 C210 150 180 260 168 400 L240 400 C232 260 236 140 250 30 Z" fill="#a5221d" opacity="0.45"/>
+        <path d="M330 30 C360 150 396 260 380 400 L440 400 C440 260 380 140 346 30 Z" fill="#a5221d" opacity="0.45"/>
+        <path d="M206 10 C160 110 90 220 54 340 L86 350 C120 230 186 120 226 10 Z" fill="#f26a5c" opacity="0.7"/>
+      </g>
+      <path d="M200 10 L360 10 C420 120 520 250 548 350 Q500 392 452 356 Q404 396 356 358 Q308 398 260 358 Q212 396 164 358 Q116 394 60 356 Q22 372 12 350 C40 250 140 120 200 10 Z" fill="none" stroke="#a5221d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(36 62) scale(1.1)">
+    <defs><clipPath id="a"><path d="M200 78 C326 78 380 126 380 208 C380 290 312 328 200 328 C88 328 20 290 20 208 C20 126 74 78 200 78 Z"/></clipPath></defs>
+    <path d="M44 176 L66 44 Q72 16 98 30 L196 104 Z" fill="#525d74" stroke="#3f475a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M356 176 L334 44 Q328 16 302 30 L204 104 Z" fill="#525d74" stroke="#3f475a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M80 128 L90 66 Q93 54 104 62 L156 104 Z" fill="#e7b9ad"/>
+    <path d="M320 128 L310 66 Q307 54 296 62 L244 104 Z" fill="#e7b9ad"/>
+    <path d="M200 78 C326 78 380 126 380 208 C380 290 312 328 200 328 C88 328 20 290 20 208 C20 126 74 78 200 78 Z" fill="#525d74"/>
+    <g clip-path="url(#a)">
+      <path d="M176 70 Q178 104 188 118 Q200 126 212 118 Q222 104 224 70 Z" fill="#475066"/>
+      <path d="M136 84 Q146 112 162 116 Q170 100 166 80 Z" fill="#475066"/>
+      <path d="M264 84 Q254 112 238 116 Q230 100 234 80 Z" fill="#475066"/>
+      <path d="M200 218 C262 212 318 236 318 278 C318 318 268 340 200 340 C132 340 82 318 82 278 C82 236 138 212 200 218 Z" fill="#f4e5cc"/>
+    </g>
+    <path d="M200 78 C326 78 380 126 380 208 C380 290 312 328 200 328 C88 328 20 290 20 208 C20 126 74 78 200 78 Z" fill="none" stroke="#3f475a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="112" cy="258" rx="22" ry="13" fill="#ef9f95" opacity="0.6"/>
+    <ellipse cx="288" cy="258" rx="22" ry="13" fill="#ef9f95" opacity="0.6"/>
+    <path d="M166 266 Q200 316 234 266 Q200 274 166 266 Z" fill="#8e3a45" stroke="#8e3a45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M184 289 Q200 303 216 289 Q200 283 184 289 Z" fill="#ef9c9c"/><path d="M184 236 Q200 230 216 236 Q214 250 200 254 Q186 250 184 236 Z" fill="#d97b74" stroke="#d97b74" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M115 204 Q140 178 165 204" fill="none" stroke="#272c38" stroke-width="10.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M235 204 Q260 178 285 204" fill="none" stroke="#272c38" stroke-width="10.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g stroke="#7d8aa2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M74 252 L28 242"/><path d="M76 268 L32 276"/>
+      <path d="M326 252 L372 242"/><path d="M324 268 L368 276"/>
+    </g></g></g></svg>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#e5383b" />
+    <title>Tato</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #bfe3f5; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none; }
+      #game { width: 100vw; height: 100dvh; }
+      #rotate { display: none; position: fixed; inset: 0; background: #bfe3f5; align-items: center; justify-content: center; z-index: 10; }
+      #rotate svg { width: 50vw; animation: rotate-hint 2s ease-in-out infinite; }
+      @keyframes rotate-hint { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+      @media (orientation: portrait) { #rotate { display: flex; } }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate" aria-label="Turn the screen">
+      <svg viewBox="0 0 100 100"><rect x="30" y="10" width="40" height="80" rx="6" fill="#fff" stroke="#3d405b" stroke-width="4" /><circle cx="50" cy="82" r="3" fill="#3d405b" /></svg>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
