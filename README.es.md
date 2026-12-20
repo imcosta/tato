@@ -8,6 +8,10 @@
 </p>
 
 <p align="center">
+  <a href="https://tatogato.com"><b>▶ Jugar: tatogato.com</b></a>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> · <a href="AGENTS.md">Reglas del proyecto</a> · <a href="CONTRIBUTING.md">Cómo aportar</a> · <a href="docs/decisions.md">Por qué es como es</a>
 </p>
 

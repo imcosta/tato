@@ -8,6 +8,10 @@
 </p>
 
 <p align="center">
+  <a href="https://tatocat.com"><b>▶ Play it: tatocat.com</b></a>
+</p>
+
+<p align="center">
   <a href="README.es.md">Español</a> · <a href="AGENTS.md">Rules of the project</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="docs/decisions.md">Why it is the way it is</a>
 </p>
 
@@ -84,6 +88,7 @@ Open the address it prints. On a tablet in the same network the microphone needs
 
 ```sh
 npm run build      # the installable version, in dist/: static files for any web server
+                   # (SITE_URL=https://your.address npm run build adds what search engines need)
 npm test           # unit tests
 npm run e2e        # browser tests
 ```

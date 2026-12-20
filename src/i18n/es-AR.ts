@@ -9,7 +9,7 @@ export const esAR: typeof es = {
   'game.Memory': 'Memotest',
   'panel.level.memory': 'Memotest: {level}',
   'welcome.mic.about': 'Tato es un juego para chicos que todavía hablan poco. Se juega con el dedo; si además usa la voz, pasan cosas graciosas de más. Nadie se la pide.',
-  'welcome.code.title': 'Un código para vos',
+  'welcome.code.about': 'Elegí un código para entrar a los ajustes del juego. Es sólo para adultos: se pide al tocar el candado del pasillo.',
   'welcome.code.noteSet': 'Anotalo: se pide al tocar el candado',
   'welcome.code.noteEmpty': '4 números.\nSi lo dejás vacío, se elige después.',
   'welcome.install.apple': 'Tocá Compartir y después "Agregar a inicio": queda con\nsu ícono, a pantalla completa y funciona sin internet.',

@@ -88,7 +88,13 @@ Useful addresses while developing: `?nomic` (no microphone), `?scene=<Key>` (ope
 ## Other tools in `tools/`
 
 - `icons.ts` (`npm run icons`): renders the app icons from the cat's head.
-- `brand.mjs`: renders the title image and icon from the drawings in `assets/brand/`.
+- `brand.mjs`: renders the title image, the app icon and the browser tab's icon from the drawings in `assets/brand/`.
+
+## What search engines and shared links read
+
+The page is a canvas, so its title and description are all the text a search engine gets. Both come from the dictionaries (`page.title`, `page.description`) and `siteHead` in `vite.config.ts` writes them into the page. The build writes the page twice: in English at the root and in Spanish at `es/` (the same game; only the head differs).
+
+`SITE_URL=https://your.address npm run build` adds what only an address can give: canonical and alternate links, the picture of a shared link (`public/social.jpg`, a 1200×630 crop of `docs/media/hallway.jpg`), structured data, `robots.txt` and `sitemap.xml`.
 
 ## Environment
 

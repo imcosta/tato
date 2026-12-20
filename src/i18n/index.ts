@@ -66,10 +66,12 @@ export function onLanguageChange(listener: () => void): void {
   listeners.add(listener);
 }
 
-/** Puts the language in the page itself: the `lang` of the document and the hint for the screen reader. */
+/** Puts the language in the page itself: the `lang` of the document, the tab's title and the hint for the screen reader. */
 export function applyLanguage(): void {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = language();
+  // The tab's title follows the language, except on a page written in one language for the search engines (es/).
+  if (!document.documentElement.dataset.pageLanguage) document.title = t('page.title');
   document.getElementById('rotate')?.setAttribute('aria-label', t('rotate.hint'));
 }
 

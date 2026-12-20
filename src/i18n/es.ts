@@ -13,6 +13,9 @@ export const es = {
   'common.minutes': '{n} min',
   'common.lessThanAMinute': '<1 min',
   'rotate.hint': 'Gira la pantalla',
+  // The page's title and description: what a browser tab, a search result and a shared link show.
+  'page.title': 'Tato, el gato – Juegos para tocar y jugar con la voz',
+  'page.description': 'Juegos gratuitos para niños pequeños, pensados para quienes todavía hablan poco: se juegan con el dedo y la voz hace que pasen más cosas, sin ser obligatoria. Sin anuncios.',
 
   // --- The games: name and one line about each ---
   'game.SleepingCat': 'El gato duerme',
@@ -69,8 +72,8 @@ export const es = {
   'welcome.games.hint': 'Mejor pocos al principio; los demás se suman después, como regalo.',
   'welcome.games.suggested': 'Sugerido',
 
-  'welcome.code.title': 'Un código para ti',
-  'welcome.code.about': 'Con el candado del pasillo se entra a los ajustes: duración, puertas, micrófono. El código evita que entre jugando.',
+  'welcome.code.title': 'Código para los ajustes',
+  'welcome.code.about': 'Elige un código para entrar a los ajustes del juego. Es sólo para adultos: se pide al tocar el candado del pasillo.',
   'welcome.code.noteSet': 'Anótalo: se pide al tocar el candado',
   'welcome.code.noteEmpty': '4 números.\nSi lo dejas vacío, se elige después.',
 

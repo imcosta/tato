@@ -13,6 +13,8 @@ export const en: Record<keyof typeof es, string> = {
   'common.minutes': '{n} min',
   'common.lessThanAMinute': '<1 min',
   'rotate.hint': 'Turn the screen',
+  'page.title': 'Tato the cat – Touch and voice games for young children',
+  'page.description': 'Free touch games for young children, made for those who do not talk much yet: their voice makes extra things happen, and is never required. No ads, works offline.',
 
   // --- The games: name and one line about each ---
   'game.SleepingCat': 'Sleepy cat',
@@ -69,8 +71,8 @@ export const en: Record<keyof typeof es, string> = {
   'welcome.games.hint': 'Games and activities. Fewer is better at first; the rest can be added later, as gifts.',
   'welcome.games.suggested': 'Suggested',
 
-  'welcome.code.title': 'A code for you',
-  'welcome.code.about': 'The padlock in the hallway opens the settings: session length, doors, microphone. The code keeps little fingers out.',
+  'welcome.code.title': 'A code for the settings',
+  'welcome.code.about': 'Choose a code to open the settings of the game. It is for adults only: it is asked for when the padlock in the hallway is touched.',
   'welcome.code.noteSet': 'Write it down: it is asked\nwhen the padlock is touched',
   'welcome.code.noteEmpty': '4 digits.\nLeave it empty to choose one later.',
 
