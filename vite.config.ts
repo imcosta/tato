@@ -23,7 +23,8 @@ const https = process.env.DEV_HTTPS && existsSync('.cert/key.pem')
 //   SITE_LANGUAGE=es                     the language of its root page (default: en)
 //   SITE_ALTERNATE=https://example.org   the address of the same game built in the other language; with it,
 //                                        the two builds point at each other
-const address = (value: string | undefined) => value?.replace(/\/+$/, '') || undefined;
+// Trimmed: a value pasted into a hosting panel often carries a space.
+const address = (value: string | undefined) => value?.trim().replace(/\/+$/, '') || undefined;
 const site = address(process.env.SITE_URL);
 const alternate = site ? address(process.env.SITE_ALTERNATE) : undefined;
 const PAGES = {
@@ -31,7 +32,7 @@ const PAGES = {
   es: { texts: es, locale: 'es_419', otherLocales: ['es_AR', 'es_ES', 'en_US'] },
 } as const;
 type PageLanguage = keyof typeof PAGES;
-const rootLanguage: PageLanguage = process.env.SITE_LANGUAGE === 'es' ? 'es' : 'en';
+const rootLanguage: PageLanguage = process.env.SITE_LANGUAGE?.trim().toLowerCase() === 'es' ? 'es' : 'en';
 /** Whether the Spanish page of es/ is the Spanish page of this site: when the root is English and no other site has it. */
 const spanishFolder = rootLanguage === 'en' && !alternate;
 /** The public address of the page in a language, if there is one. */
