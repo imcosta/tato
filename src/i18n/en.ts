@@ -15,6 +15,7 @@ export const en: Record<keyof typeof es, string> = {
   'rotate.hint': 'Turn the screen',
   'page.title': 'Tato the cat – Touch and voice games for young children',
   'page.description': 'Free touch games for young children, made for those who do not talk much yet: their voice makes extra things happen, and is never required. No ads, works offline.',
+  'page.picture': 'Tato, a gray cat with a red cape, in the hallway of his house, in front of four colorful doors.',
 
   // --- The games: name and one line about each ---
   'game.SleepingCat': 'Sleepy cat',

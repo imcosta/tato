@@ -16,6 +16,7 @@ export const es = {
   // The page's title and description: what a browser tab, a search result and a shared link show.
   'page.title': 'Tato, el gato – Juegos para tocar y jugar con la voz',
   'page.description': 'Juegos gratuitos para niños pequeños, pensados para quienes todavía hablan poco: se juegan con el dedo y la voz hace que pasen más cosas, sin ser obligatoria. Sin anuncios.',
+  'page.picture': 'Tato, un gato gris con capa roja, en el pasillo de su casa, frente a cuatro puertas de colores.',
 
   // --- The games: name and one line about each ---
   'game.SleepingCat': 'El gato duerme',

@@ -12,23 +12,42 @@ const https = process.env.DEV_HTTPS && existsSync('.cert/key.pem')
   : undefined;
 
 // What a search engine and a shared link read. The page is a canvas, so its title and description are all the
-// text there is: they come from the dictionaries ('page.title', 'page.description'). The build writes the page
-// twice, in English at the root and in Spanish at es/ (the same game; only the head differs), so that a search
-// in either language shows a result in that language.
+// text there is: they come from the dictionaries ('page.title', 'page.description').
+//
+// By default the build writes the page twice, in English at the root and in Spanish at es/ (the same game; only
+// the head differs), so that a search in either language shows a result in that language.
+//
 // What needs a public address (canonical and alternate links, the shared picture, structured data, robots.txt,
-// sitemap.xml) is only added with one: SITE_URL=https://example.com npm run build.
-const site = process.env.SITE_URL?.replace(/\/+$/, '');
+// sitemap.xml) is only added with one:
+//   SITE_URL=https://example.com         the address of this build
+//   SITE_LANGUAGE=es                     the language of its root page (default: en)
+//   SITE_ALTERNATE=https://example.org   the address of the same game built in the other language; with it,
+//                                        the two builds point at each other
+const address = (value: string | undefined) => value?.replace(/\/+$/, '') || undefined;
+const site = address(process.env.SITE_URL);
+const alternate = site ? address(process.env.SITE_ALTERNATE) : undefined;
 const PAGES = {
-  en: { texts: en, path: '', locale: 'en_US', otherLocales: ['es_419', 'es_AR', 'es_ES'] },
-  es: { texts: es, path: 'es/', locale: 'es_419', otherLocales: ['es_AR', 'es_ES', 'en_US'] },
+  en: { texts: en, locale: 'en_US', otherLocales: ['es_419', 'es_AR', 'es_ES'] },
+  es: { texts: es, locale: 'es_419', otherLocales: ['es_AR', 'es_ES', 'en_US'] },
 } as const;
 type PageLanguage = keyof typeof PAGES;
+const rootLanguage: PageLanguage = process.env.SITE_LANGUAGE === 'es' ? 'es' : 'en';
+/** Whether the Spanish page of es/ is the Spanish page of this site: when the root is English and no other site has it. */
+const spanishFolder = rootLanguage === 'en' && !alternate;
+/** The public address of the page in a language, if there is one. */
+function urlOf(language: PageLanguage): string | undefined {
+  if (!site) return undefined;
+  if (language === rootLanguage) return `${site}/`;
+  if (alternate) return `${alternate}/`;
+  return spanishFolder ? `${site}/es/` : undefined;
+}
 const attribute = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function headOf(language: PageLanguage): string {
-  const { texts, path, locale, otherLocales } = PAGES[language];
+  const { texts, locale, otherLocales } = PAGES[language];
   const title = attribute(texts['page.title']);
   const description = attribute(texts['page.description']);
+  const picture = attribute(texts['page.picture']);
   const tags = [
     `<meta name="description" content="${description}" />`,
     '<meta property="og:type" content="website" />',
@@ -38,13 +57,17 @@ function headOf(language: PageLanguage): string {
     `<meta property="og:locale" content="${locale}" />`,
     ...otherLocales.map((other) => `<meta property="og:locale:alternate" content="${other}" />`),
     '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
+    '<meta name="twitter:creator" content="@imcosta" />',
   ];
-  if (site) {
+  const url = urlOf(language);
+  if (site && url) {
     const data = {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: 'Tato',
-      url: `${site}/${path}`,
+      url,
       description: texts['page.description'],
       applicationCategory: 'GameApplication',
       operatingSystem: 'Any',
@@ -54,15 +77,23 @@ function headOf(language: PageLanguage): string {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       image: `${site}/social.jpg`,
     };
+    const languages = (Object.keys(PAGES) as PageLanguage[]).filter((other) => urlOf(other));
     tags.push(
-      `<link rel="canonical" href="${site}/${path}" />`,
-      ...Object.entries(PAGES).map(([other, page]) => `<link rel="alternate" hreflang="${other}" href="${site}/${page.path}" />`),
-      `<link rel="alternate" hreflang="x-default" href="${site}/" />`,
-      `<meta property="og:url" content="${site}/${path}" />`,
+      `<link rel="canonical" href="${url}" />`,
+      ...(languages.length > 1
+        ? [
+            ...languages.map((other) => `<link rel="alternate" hreflang="${other}" href="${urlOf(other)}" />`),
+            `<link rel="alternate" hreflang="x-default" href="${urlOf('en')}" />`,
+          ]
+        : []),
+      `<meta property="og:url" content="${url}" />`,
       `<meta property="og:image" content="${site}/social.jpg" />`,
+      '<meta property="og:image:type" content="image/jpeg" />',
       '<meta property="og:image:width" content="1200" />',
       '<meta property="og:image:height" content="630" />',
+      `<meta property="og:image:alt" content="${picture}" />`,
       `<meta name="twitter:image" content="${site}/social.jpg" />`,
+      `<meta name="twitter:image:alt" content="${picture}" />`,
       `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
     );
   }
@@ -70,8 +101,10 @@ function headOf(language: PageLanguage): string {
 }
 
 const HEAD = /<!-- site:head -->[\s\S]*?<!-- \/site:head -->/;
+/** The page with the head of a language. A Spanish page is marked, so that the game leaves its title alone. */
 const withHead = (html: string, language: PageLanguage) =>
   html
+    .replace(/<html lang="[^"]*"[^>]*>/, language === 'en' ? '<html lang="en">' : `<html lang="${language}" data-page-language="${language}">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${attribute(PAGES[language].texts['page.title'])}</title>`)
     .replace(HEAD, `<!-- site:head -->\n    ${headOf(language)}\n    <!-- /site:head -->`);
 
@@ -82,17 +115,17 @@ function siteHead(): Plugin {
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
     },
-    transformIndexHtml: (html) => withHead(html, 'en'),
-    // After the page is written and before the service worker lists the files: the Spanish page is the English
-    // one with its own head, marked so that the game leaves its title alone, and reading its files from the root.
+    transformIndexHtml: (html) => withHead(html, rootLanguage),
+    // After the page is written and before the service worker lists the files: the page of es/ is the root's
+    // with the Spanish head, reading its files from the root. Every build has it, so that a link to es/ keeps
+    // working; when the Spanish page lives elsewhere (the root, or the other site) its canonical link says so.
     writeBundle() {
       const page = withHead(readFileSync(resolve(outDir, 'index.html'), 'utf8'), 'es')
-        .replace('<html lang="en">', '<html lang="es" data-page-language="es">')
         .replace('<meta charset="utf-8" />', '<meta charset="utf-8" />\n    <base href="../" />');
       mkdirSync(resolve(outDir, 'es'), { recursive: true });
       writeFileSync(resolve(outDir, 'es/index.html'), page);
       if (!site) return;
-      const urls = Object.values(PAGES).map((p) => `<url><loc>${site}/${p.path}</loc></url>`).join('');
+      const urls = [`${site}/`, ...(spanishFolder ? [`${site}/es/`] : [])].map((url) => `<url><loc>${url}</loc></url>`).join('');
       writeFileSync(resolve(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
       writeFileSync(
         resolve(outDir, 'sitemap.xml'),
@@ -123,8 +156,8 @@ export default defineConfig({
         // A manifest has one language, so the name is the one every language shares.
         name: 'Tato',
         short_name: 'Tato',
-        description: 'A touch-and-play game for young children who do not talk much yet.',
-        lang: 'en',
+        description: PAGES[rootLanguage].texts['page.description'],
+        lang: rootLanguage,
         display: 'fullscreen',
         orientation: 'landscape',
         background_color: '#bfe3f5',

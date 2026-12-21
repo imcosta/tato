@@ -96,6 +96,13 @@ The page is a canvas, so its title and description are all the text a search eng
 
 `SITE_URL=https://your.address npm run build` adds what only an address can give: canonical and alternate links, the picture of a shared link (`public/social.jpg`, a 1200×630 crop of `docs/media/hallway.jpg`), structured data, `robots.txt` and `sitemap.xml`.
 
+The game can also live at one address per language, each with its own build. `SITE_LANGUAGE=es` makes Spanish the language of the root page, and `SITE_ALTERNATE` is the address of the build in the other language; with it, the two builds point at each other (`es/` stays in every build, so old links keep working):
+
+```sh
+SITE_URL=https://tatocat.com  SITE_ALTERNATE=https://tatogato.com npm run build                    # English
+SITE_URL=https://tatogato.com SITE_ALTERNATE=https://tatocat.com  SITE_LANGUAGE=es npm run build   # Spanish
+```
+
 ## Environment
 
 - Node 22 or newer and npm.
